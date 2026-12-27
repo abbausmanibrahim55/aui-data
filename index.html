@@ -1,46 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>AUI DATA ENTERPRISE - RC 9952640</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUI DATA</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,system-ui}
-body{background:#080808;color:#fff;max-width:430px;margin:0 auto;min-height:100vh}
-.auth{padding:20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:#fff;color:#000}
-.card{background:#f8f9fd;border:1px solid #e8eaf0;padding:18px;border-radius:20px;margin:12px 0}
-.btn{width:100%;padding:14px;background:linear-gradient(135deg,#0d47a1,#1565c0);color:#fff;border:0;border-radius:14px;font-weight:800;margin-top:10px;cursor:pointer}
-.btn-y{width:100%;padding:14px;background:#ffcc00;color:#000;border:0;border-radius:14px;font-weight:800;cursor:pointer}
-input,select{width:100%;padding:14px;background:#f1f3f8;border:1.5px solid #e0e4ef;border-radius:12px;margin:7px 0;color:#000;outline:0}
-.pin{position:fixed;inset:0;background:#0a0a0a;z-index:9998;display:flex;flex-direction:column;align-items:center;padding:30px 20px}
-.dots{display:flex;gap:14px;margin:20px 0}.dot{width:54px;height:54px;border:1.8px solid #2a2a2a;border-radius:14px;background:#151515}.dot.filled{background:#ffcc00;border-color:#ffcc00}
-.numpad{display:grid;grid-template-columns:repeat(3,86px);gap:14px}.num{width:86px;height:86px;background:#151515;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
-.top{padding:14px 16px;display:flex;justify-content:space-between;position:sticky;top:0;background:#0a0a0a;z-index:10;border-bottom:1px solid #1a1a1a}
-.bal{margin:0 16px;background:linear-gradient(135deg,#0d47a1,#1565c0 50%,#ff6f00);padding:20px;border-radius:22px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px}
-.svc{background:#151515;border:1px solid #222;border-radius:18px;padding:12px 6px;text-align:center;cursor:pointer}.svc .ic{width:40px;height:40px;background:#222;border-radius:10px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
-.wa{margin:10px 16px;background:linear-gradient(135deg,#0f2e1f,#1a4d33);border:1px solid #2a6b45;padding:14px;border-radius:16px;display:flex;justify-content:space-between;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#141414;border-top:1px solid #222;display:flex;justify-content:space-around;padding:8px 0;z-index:20}
-.b{padding:8px 16px;border-radius:12px;opacity:.5;text-align:center;cursor:pointer;font-size:12px}.b.active{opacity:1;background:#ffcc00;color:#000}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;z-index:100}.modal.show{display:flex}.sheet{background:#171717;width:100%;border-radius:26px 26px 0 0;padding:20px;max-height:85vh;overflow:auto}
-.hide{display:none!important}
-.tx-item{display:flex;justify-content:space-between;background:#151515;border:1px solid #222;border-radius:14px;padding:12px;margin:8px 0}
+body{font-family:sans-serif;background:#f2f5ff;padding:20px;margin:0}
+.card{background:#fff;padding:20px;border-radius:16px;max-width:400px;margin:auto}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-weight:bold}
+button:disabled{background:#a5b4fc}
+.logo{font-size:50px;font-weight:900;color:#2563eb;text-align:center}
+.box{background:#eef2ff;padding:15px;border-radius:12px;margin:10px 0}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div class="auth" id="auth">
-<div style="text-align:center"><h2 style="color:#0d47a1">AUI DATA ENTERPRISE</h2><b style="color:#ff6f00">RC 9952640 - VERIFIED</b><br><small style="color:#666">Al-Qalam University • ₦2,500 BONUS</small></div>
-<div class="card"><h3>🔐 Create Account</h3><small style="opacity:.6">Cika Suna da komai - zai zo mana a WhatsApp</small>
-<input id="rName" placeholder="Full Name - Suna">
-<input id="rNin" placeholder="NIN - optional - 11 digits" maxlength="11">
-<input id="rPhone" placeholder="Phone - 080...">
-<input id="rEmail" placeholder="Email">
-<input id="rPass" type="password" placeholder="PIN - 4 digits" maxlength="4">
-<button class="btn" onclick="register()">Register & Get ₦2,500 →</button>
-<small style="display:block;text-align:center;margin-top:10px;opacity:.6">Have account? <b style="color:#0d47a1;cursor:pointer" onclick="showLogin()">Login</b></small></div>
+<div id="splash" class="card" style="text-align:center;padding:50px 20px">
+<div class="logo">AUI</div><h2>AUI DATA</h2><p>Fast & Cheap Data</p>
 </div>
-<div class="pin hide" id="pinScreen"><h2 id="welcome" style="margin-top:14px">Welcome Back!</h2><small style="opacity:.6">Enter PIN</small><div class="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div></div><div class="numpad" style="margin-top:10px"><div class="num" onclick="pp(1)">1</div><div class="num" onclick="pp(2)">2</div><div class="num" onclick="pp(3)">3</div><div class="num" onclick="pp(4)">4</div><div class="num" onclick="pp(5)">5</div><div class="num" onclick="pp(6)">6</div><div class="num" onclick="pp(7)">7</div><div class="num" onclick="pp(8)">8</div><div class="num" onclick="pp(9)">9</div><div class="num" style="background:transparent"></div><div class="num" onclick="pp(0)">0</div><div class="num" onclick="clr()">⌫</div></div><p style="margin-top:14px;font-size:13px"><b style="color:#ffcc00;cursor:pointer" onclick="logout()">Switch Account</b></p></div>
-<div id="app" class="hide">
-<div class="top"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:48px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0d47a1">AUI</div><div><b>AUI DATA</b><br><small style="background:#ffcc00;color:#000;padding:2px 6px;border-radius:6px;font-size:10px">RC 9952640 VERIFIED</small></div></div><div style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px;cursor:pointer" onclick="logout()">↪</div></div>
-<div class="bal"><small>WALLET BALANCE • RC 9952640</small><h1 style="font-size:32px;margin:6px 0" id="bal">₦2,500.00</h1><small id="userEmail" style="background:rgba(0,0,0,.25);padding:4px 10px;border-radius:20px;font-size:11px"></small><br><small style="background:#ffcc00;color:#000;padding:3px 8px;border-radius:8px;font-size:10px;font-weight:800;margin-top:6px;display:inline-block">₦2,500 BONUS</small><div style="display:flex;gap:10px;margin-top:14px"><button onclick="openM('deposit')" style="flex:1;background:#fff;color:#0d47a1;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer">+ Fund Wallet</button><button onclick="openM('withdraw')" style="flex:1;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:12px;border-radius:12px;cursor:pointer">🏧 Withdraw</button></div></div>
-<div style="padding:14px 16px;display:flex;justify-content:space-between"><b>Our Services</b></div>
-<div class="grid4"><div class="svc" onclick="openM('data')"><div class="ic">📶</div><small>Buy Data</small></div><div class="svc" onclick="openM('airtime')"><div class="ic">📞</div><small>Airtime</small></div><div class="svc" onclick="openM('kedco')"><div class="ic">💡</div><small>KEDCO</small></div><div class="svc" onclick="openM('tv')"><div class="ic
+<div id="register" class="card hidden">
+<h2>Create Account</h2>
+<input id="name" placeholder="Full Name">
+<input id="nin" placeholder="NIN (Optional)">
+<input id="phone" placeholder="Phone Number">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password - 8 harafi ko fiye">
+<button id="btn" disabled>Register & Get</button>
+<p id="msg"></p>
+</div>
+<div id="dash" class="card hidden">
+<h2>Sannu <span id="uname"></span></h2>
+<p>Wallet: ₦0.00</p>
+<div class="box"><b>📶 Buy Data</b><br>MTN, Airtel, Glo, 9mobile</div>
+<div class="box"><b>📞 Buy Airtime</b></div>
+<div class="box"><b>💡 Electricity</b></div>
+<div class="box"><b>📺 TV Subscription</b></div>
+<button onclick="alert('Zaka iya saka link na biya anan')">Fund Wallet</button>
+</div>
+<script>
+const splash=document.getElementById('splash');
+const reg=document.getElementById('register');
+const dash=document.getElementById('dash');
+const btn=document.getElementById('btn');
+const pass=document.getElementById('password');
+const email=document.getElementById('email');
+const name=document.getElementById('name');
+const phone=document.getElementById('phone');
+setTimeout(()=>{splash.classList.add('hidden');reg.classList.remove('hidden');},2000);
+function check(){
+if(name.value.length>2 && phone.value.length>=11 && email.value.includes('@') && pass.value.length>=8){btn.disabled=false}else{btn.disabled=true}
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',check));
+btn.onclick=()=>{
+localStorage.setItem('aui_user',name.value);
+document.getElementById('uname').innerText=name.value;
+reg.classList.add('hidden');dash.classList.remove('hidden');
+};
+</script>
+</body>
+</html>
