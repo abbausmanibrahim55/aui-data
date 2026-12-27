@@ -10,33 +10,36 @@ body{font-family:sans-serif;background:#f2f5ff;padding:20px;margin:0}
 input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
 button{width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-weight:bold}
 button:disabled{background:#a5b4fc}
-.logo{font-size:50px;font-weight:900;color:#2563eb;text-align:center}
 .box{background:#eef2ff;padding:15px;border-radius:12px;margin:10px 0}
 .hidden{display:none}
 </style>
 </head>
 <body>
-<div id="splash" class="card" style="text-align:center;padding:50px 20px">
-<div class="logo">AUI</div><h2>AUI DATA</h2><p>Fast & Cheap Data</p>
+<div id="splash" style="position:fixed;top:0;left:0;width:100%;height:100vh;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99">
+<div style="font-size:90px;font-weight:900;color:#2563eb">AUI</div>
+<div style="font-size:28px;font-weight:900;color:#ff7a00">DATA</div>
+<div style="font-size:14px;letter-spacing:3px">ENTERPRISE</div>
+<p>RC 9952640</p>
+<p>Fast & Cheap Data</p>
 </div>
 <div id="register" class="card hidden">
 <h2>Create Account</h2>
 <input id="name" placeholder="Full Name">
-<input id="nin" placeholder="NIN (Optional)">
 <input id="phone" placeholder="Phone Number">
-<input id="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password - 8 harafi ko fiye">
+<input id="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password - 8 characters or more">
 <button id="btn" disabled>Register & Get</button>
 <p id="msg"></p>
 </div>
 <div id="dash" class="card hidden">
-<h2>Sannu <span id="uname"></span></h2>
-<p>Wallet: ₦0.00</p>
+<h2>Hello <span id="uname"></span></h2>
+<p>Wallet Balance: ₦0.00</p>
 <div class="box"><b>📶 Buy Data</b><br>MTN, Airtel, Glo, 9mobile</div>
 <div class="box"><b>📞 Buy Airtime</b></div>
 <div class="box"><b>💡 Electricity</b></div>
 <div class="box"><b>📺 TV Subscription</b></div>
-<button onclick="alert('Zaka iya saka link na biya anan')">Fund Wallet</button>
+<div class="box"><b>🧾 Transaction History</b><br>No transaction yet</div>
+<button onclick="alert('Add your account number here')">Fund Wallet</button>
 </div>
 <script>
 const splash=document.getElementById('splash');
